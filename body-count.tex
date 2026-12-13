@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.95in,top=0.85in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+% ---- author block: change these three lines to rebrand the paper ----
+\newcommand{\authorname}{Jimmy Edgar}
+\newcommand{\authoraffil}{Independent Researcher, Department of Applied Combinatorics}
+\newcommand{\footerline}{@jimmyedgar $\cdot$ Working Paper No.\ $\sqrt{2}$}
+% ----------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\ttfamily \footerline}
+\fancyfoot[R]{\small \thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prediction}[theorem]{Prediction}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{fact}[theorem]{Empirical Fact}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\M}{\mathsf{M}}
+\newcommand{\W}{\mathsf{W}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{\vspace{-1.2cm}\Large On the Conservation of Body Count: A Bipartite-Graph Proof That ``Multiply Her Number by Three'' Is Mathematically Impossible}
+\author{\authorname\\[2pt]\normalsize \authoraffil}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent It is widely held that a woman's self-reported number of sexual partners should be multiplied by three. We show this is impossible. In any closed heterosexual population every partnership has exactly one male and one female endpoint, so the true average body count of men and women is identical (the handshake lemma). Surveys nonetheless find that men report about twice as many partners as women. The gap therefore measures the \emph{product} of male inflation and female deflation, and cannot exceed two in total: if her number is really triple, his is really one and a half times what he says. Under symmetric incentives the correct correction is $\sqrt{2}\approx 1.41$ in both directions, the \emph{rule of $\sqrt2$}. A social notch at three makes one in three women report exactly three, makes the median woman's body count exactly three, and leaves no woman at four, five or six. When nobody checks, the reported gap doubles every two years, and by 2034 the median woman reports fewer than one partner while the median man reports 36, both describing the same set of edges.
+\end{abstract}
+
+\section{Conservation of Body Count}
+
+\begin{definition}[Partnership graph]\label{def:graph}
+A population of men $\M$ and women $\W$ with $|\M|=|\W|=n$ has a sexual history given by a bipartite graph $G=(\M\cup\W,E)$, where an edge joins a man and a woman who have slept together. The \emph{body count} of a person $v$ is the degree $k_v$, and $\bar k_\M$, $\bar k_\W$ are the average body counts of each sex.
+\end{definition}
+
+\begin{lemma}[Handshake lemma \cite{diestel}]\label{lem:handshake}
+$\sum_{v\in\M}k_v=\sum_{v\in\W}k_v=|E|$. Hence $\bar k_\M=\bar k_\W$.
+\end{lemma}
+
+\begin{proof}
+Every edge of a bipartite graph has exactly one endpoint in $\M$ and one in $\W$, so it is counted once in each sum. Divide by $n$.
+\end{proof}
+
+\begin{fact}[\cite{mitchell2019,wiederman1997}]\label{fact:gap}
+In national probability surveys, men report on average roughly twice as many lifetime opposite-sex partners as women: the \emph{reported gap} is $\rho=\bar r_\M/\bar r_\W\approx 2$.
+\end{fact}
+
+\noindent Let $r_v$ be reported body count. Define \emph{male inflation} $\lambda_\M=\bar r_\M/\bar k_\M$ and \emph{female deflation} $\lambda_\W=\bar k_\W/\bar r_\W$. A man who reports truthfully has $\lambda_\M=1$; a woman who reports truthfully has $\lambda_\W=1$.
+
+\begin{theorem}[The rule of three is impossible]\label{thm:main}
+The reported gap identifies only the product of the two lies:
+\[
+  \rho=\lambda_\M\,\lambda_\W .
+\]
+Consequently, if men do not under-report ($\lambda_\M\ge 1$), then $\lambda_\W\le\rho\approx 2$, and the rule ``multiply her number by three'' overstates female deflation by at least $50\%$. If instead $\lambda_\W=3$, then $\lambda_\M=\tfrac23$: if her number is really triple, his is really one and a half times what he says.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:handshake}, $\rho=\bar r_\M/\bar r_\W=\lambda_\M\bar k_\M\big/(\bar k_\W/\lambda_\W)=\lambda_\M\lambda_\W$. The two consequences are $\lambda_\W=\rho/\lambda_\M\le\rho$ and $\lambda_\M=\rho/3=\tfrac23$.
+\end{proof}
+
+\begin{corollary}[The two folk rules are inconsistent]\label{cor:folk}
+The companion rule ``divide his number by three'' sets $\lambda_\M=3$. Applying both rules at once implies $\rho=9$, which overstates the observed gap by a factor of $4.5$.
+\end{corollary}
+
+\begin{remark}
+The literature offers several explanations for $\rho>1$ that do not involve lying: sex workers are under-sampled, partners may be drawn from outside the surveyed population, and men and women count differently \cite{morris1993,brown1999}. We ignore all of them, as is traditional. A bogus-pipeline experiment, in which subjects believe they are attached to a lie detector, shrinks the gap substantially \cite{alexander2003}, which is the closest the field has come to a door frame.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  man/.style={circle,draw,thick,minimum size=0.9cm,fill=blue!6,font=\sffamily},
+  wom/.style={circle,draw,thick,minimum size=0.9cm,fill=red!6,font=\sffamily},
+  ed/.style={thick,gray!70},
+  rep/.style={font=\scriptsize,inner sep=1pt}]
+  \foreach \i/\k/\r in {1/2/5,2/2/5,3/1/5}{
+    \node[man] (m\i) at (0,-1.25*\i) {$m_\i$};
+    \node[rep,anchor=east] at ($(m\i.west)+(-0.1,0)$) {true $\k$, says \textbf{\r}};
+  }
+  \foreach \i/\k/\r in {1/1/1,2/2/1,3/2/1}{
+    \node[wom] (w\i) at (4.2,-1.25*\i) {$w_\i$};
+    \node[rep,anchor=west] at ($(w\i.east)+(0.1,0)$) {true $\k$, says \textbf{\r}};
+  }
+  \draw[ed] (m1)--(w1); \draw[ed] (m1)--(w2);
+  \draw[ed] (m2)--(w2); \draw[ed] (m2)--(w3);
+  \draw[ed] (m3)--(w3);
+  \node[font=\footnotesize,align=center] at (2.1,-4.65) {$|E|=5$: true totals $5=5$;\quad reported totals $15$ vs.\ $3$};
+\end{tikzpicture}
+\caption{A partnership graph with three men and three women. Each edge is counted once on each side, so the true totals agree (Lemma~\ref{lem:handshake}). The reported totals do not. The men round to five, in keeping with the finding that men estimate while women enumerate \cite{brown1999}.}
+\label{fig:graph}
+\end{figure}
+
+\section{Why Everyone Lies}
+
+Viewers know that reports are distorted and correct for it. A woman reporting $r$ is perceived as having $p=\lambda^e_\W\,r$ partners, and a man as having $p=r/\lambda^e_\M$, where $\lambda^e$ is the expected distortion. We work in logarithms. A woman's payoff is
+\begin{equation}\label{eq:payoffW}
+  U_\W(r;k)=-\beta_\W\log p \;+\; B\,\one\{r\le T\}\;-\;\frac{\kappa_\W}{2}\Big[q\,(\log k-\log r)^2+(1-q)\,(\log k-\log r-\log\lambda^e_\W)^2\Big],
+\end{equation}
+where $\beta_\W>0$ is the stigma per log-partner \cite{hitsch2010}, $\kappa_\W$ is the cost of being caught, $q$ is the probability that the lie is checked against the truth (the group chat knows), and $B$ is a bonus for staying at or below a socially acceptable number $T$. A man's payoff $U_\M$ is the mirror image, with $+\beta_\M\log p$, inflation in place of deflation, and no notch. An \emph{equilibrium} is a reporting rule for each sex and expectations $\lambda^e_\M,\lambda^e_\W$ equal to the realised distortions.
+
+\begin{theorem}[Equilibrium distortion]\label{thm:eq}
+Let $q=1$ and $B=0$. The unique equilibrium has every woman divide her true count by $\lambda^\star_\W=e^{\beta_\W/\kappa_\W}$ and every man multiply his by $\lambda^\star_\M=e^{\beta_\M/\kappa_\M}$. Perceived body count equals true body count for everyone.
+\end{theorem}
+
+\begin{proof}
+With $q=1$, $U_\W$ is strictly concave in $x=\log k-\log r$ with first-order condition $\beta_\W-\kappa_\W x=0$, independent of $\lambda^e_\W$, so every woman deflates by the same factor $e^{\beta_\W/\kappa_\W}$. Rational expectations then give $\lambda^e_\W=\lambda^\star_\W$, and $p=\lambda^\star_\W\cdot k/\lambda^\star_\W=k$. The male case is symmetric.
+\end{proof}
+
+\begin{theorem}[Non-identification]\label{thm:nonid}
+Survey data identify only $\beta_\M/\kappa_\M+\beta_\W/\kappa_\W=\log\rho$. Every split of the gap between ``men lie'' and ``women lie'', from all of it to none of it, is an equilibrium of some economy that produces the same data.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:main} and Theorem~\ref{thm:eq}, $\log\rho=\log\lambda^\star_\M+\log\lambda^\star_\W=\beta_\M/\kappa_\M+\beta_\W/\kappa_\W$. Given any $\lambda_\M\in[1,\rho]$, choose $\beta_\M/\kappa_\M=\log\lambda_\M$ and $\beta_\W/\kappa_\W=\log(\rho/\lambda_\M)$.
+\end{proof}
+
+\begin{corollary}[The rule of $\sqrt2$]\label{cor:sqrt2}
+If the sexes face symmetric incentives, $\beta_\M/\kappa_\M=\beta_\W/\kappa_\W$, then $\lambda^\star_\M=\lambda^\star_\W=\sqrt\rho=\sqrt2\approx1.41$. The correct folk rule is to multiply her number by $1.41$ and divide his by $1.41$; ``multiply by three'' overstates the correction by $112\%$.
+\end{corollary}
+
+\begin{corollary}[Futility]
+Everyone lies and no one is fooled. A woman who deviates to honesty is perceived as having $\sqrt2$ times her true count (an honest $3$ is read as $4.2$), and an honest man is perceived as having $1/\sqrt2$ of his.
+\end{corollary}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=6.2cm,
+  xmin=0.5, xmax=3.5, ymin=0.4, ymax=3.5,
+  xlabel={female deflation $\lambda_\W$ (multiply her number by)},
+  ylabel={male inflation $\lambda_\M$ (divide his number by)},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  samples=100]
+  \fill[red!7] (axis cs:0.5,0.4) rectangle (axis cs:3.5,1);
+  \node[font=\scriptsize,red!60!black,anchor=south west] at (axis cs:0.55,0.45) {men under-report};
+  \addplot[very thick,blue!70!black,domain=0.58:3.5] {2/x};
+  \node[font=\scriptsize,blue!70!black,anchor=west] at (axis cs:0.62,3.3) {$\lambda_\M\lambda_\W=\rho=2$ (all consistent splits)};
+  \addplot[only marks,mark=*,mark size=2.4pt,black] coordinates {(1.41421,1.41421)};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:1.45,1.45) {rule of $\sqrt2$};
+  \addplot[only marks,mark=*,mark size=2.4pt,black!60] coordinates {(1,2) (2,1)};
+  \node[font=\scriptsize,anchor=west] at (axis cs:1.05,2.05) {only men lie};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:2.02,1.04) {only women lie};
+  \addplot[only marks,mark=x,mark size=4pt,very thick,red!75!black] coordinates {(3,0.6667) (3,3)};
+  \node[font=\scriptsize,anchor=east,red!75!black] at (axis cs:2.92,0.67) {``multiply by 3''};
+  \node[font=\scriptsize,anchor=east,red!75!black] at (axis cs:2.92,3.0) {both folk rules ($\rho=9$)};
+\end{axis}
+\end{tikzpicture}
+\caption{Every split of the reported gap consistent with the data lies on the hyperbola $\lambda_\M\lambda_\W=2$ (Theorem~\ref{thm:nonid}). ``Multiply her number by three'' is on the curve only in the shaded region where men are modest, and applying both folk rules lands far off it (Corollary~\ref{cor:folk}).}
+\label{fig:hyperbola}
+\end{figure}
+
+\section{The Notch at Three and the Disappearance of Four, Five and Six}
+
+Folk wisdom holds that any number above some small $T$ invites follow-up questions, and the focal value is $T=3$. A notch of this kind produces bunching \cite{saez2010,kleven2016}. For calibration let true counts satisfy $\log k\sim\mathcal N(\log 6,\,0.8^2)$ for both sexes, which is illustrative and, we stress, completely made up.
+
+\begin{proposition}[Bunching at three]\label{prop:bunch}
+Let $q=1$, $B>0$, and define the bunching width $\Delta=\sqrt{2B/\kappa_\W}$ in log units. A woman whose undistorted report $r_0=k/\lambda^\star_\W$ satisfies $T<r_0\le Te^{\Delta}$ reports exactly $T$; every other woman reports $r_0$.
+\end{proposition}
+
+\begin{proof}
+Without the notch, $U_\W$ is quadratic in $\log r$ with curvature $\kappa_\W$ and maximised at $\log r_0$, so moving to $\log T<\log r_0$ costs $\tfrac{\kappa_\W}{2}(\log r_0-\log T)^2$. This is worth paying if and only if it is at most $B$, i.e.\ $\log r_0-\log T\le\Delta$. Women with $r_0\le T$ already collect $B$.
+\end{proof}
+
+\begin{corollary}[Nobody is four, five or six]\label{cor:gap}
+Take $B$ so that $\Delta=\log 2$. No woman reports a count in $(3,6]$.
+\end{corollary}
+
+\begin{corollary}[The median woman's body count is three]\label{cor:atom}
+Women with true count in $(3\sqrt2,\,6\sqrt2]=(4.24,\,8.49]$ report exactly three. Their share is
+\[
+  \Phi\!\left(\tfrac{\log 8.49-\log 6}{0.8}\right)-\Phi\!\left(\tfrac{\log 4.24-\log 6}{0.8}\right)=\Phi(0.433)-\Phi(-0.433)=0.335,
+\]
+so one woman in three has a reported body count of exactly three. The atom spans quantiles $0.332$ to $0.668$, so the median reported count is exactly three.
+\end{corollary}
+
+\begin{remark}[Men]
+Men face no notch from above. They do, however, estimate rather than enumerate and report round numbers \cite{brown1999}, so the male body count trades in denominations of five, like a currency with no coins.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth, height=5.4cm,
+  xmin=0, xmax=20, ymin=0, ymax=0.21,
+  xtick={0,2,...,20}, ytick=\empty, ylabel={density}, xlabel={body count},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,at={(0.98,0.97)},anchor=north east},legend cell align=left,
+  samples=160]
+  \fill[red!7] (axis cs:3,0) rectangle (axis cs:6,0.21);
+  \node[font=\scriptsize,align=center,red!60!black,fill=red!7,inner sep=1pt] at (axis cs:4.5,0.19) {nobody is\\4, 5 or 6};
+  \addplot[thick,dashed,gray,domain=0.05:20] {exp(-(ln(x)-ln(6))^2/(2*0.64))/(x*0.8*sqrt(2*pi))};
+  \addlegendentry{true count}
+  \addplot[very thick,red!70!black,domain=0.05:3] {exp(-(ln(x)-ln(4.24264))^2/(2*0.64))/(x*0.8*sqrt(2*pi))};
+  \addlegendentry{reported count (women)}
+  \addplot[very thick,red!70!black,domain=6:20,forget plot] {exp(-(ln(x)-ln(4.24264))^2/(2*0.64))/(x*0.8*sqrt(2*pi))};
+  \draw[line width=3pt,red!70!black] (axis cs:3,0) -- (axis cs:3,0.165);
+  \node[font=\scriptsize,anchor=west,align=left] (lbl) at (axis cs:7.5,0.15) {$33.5\%$ of women report\\exactly 3};
+  \draw[-{Stealth[length=1.6mm]},thin] (lbl.west) -- (axis cs:3.2,0.15);
+\end{axis}
+\end{tikzpicture}
+\caption{Equilibrium distribution of women's reported body count (Proposition~\ref{prop:bunch}) against the true distribution. Reports are the true counts divided by $\sqrt2$, with the interval $(3,6]$ emptied into an atom at three. The spike is drawn as a bar; its height is not to scale.}
+\label{fig:bunch}
+\end{figure}
+
+\section{Fiat Body Count}
+
+When lying is normal, a report is judged against what everyone else claims rather than against the group chat, and $q$ falls below one. The argument of the companion paper \cite{edgar2026} carries over in logarithms.
+
+\begin{theorem}[Fixed point]\label{thm:fixed}
+For $q\in(0,1]$ and $B=0$ the unique equilibrium has $\log\lambda^\star_\W(q)=\beta_\W/(q\kappa_\W)$, and similarly for men. Under adaptive expectations the log-distortion follows $x_t=\beta_\W/\kappa_\W+(1-q)x_{t-1}$ and converges at rate $1-q$. If $q=0$, no equilibrium exists and $x_t$ grows by $\beta_\W/\kappa_\W$ every period.
+\end{theorem}
+
+\begin{proof}
+The first-order condition of \eqref{eq:payoffW} is $\beta_\W=\kappa_\W\big[qx+(1-q)(x-\log\lambda^e_\W)\big]$, so $x=\beta_\W/\kappa_\W+(1-q)\log\lambda^e_\W$. The fixed point is $\beta_\W/(q\kappa_\W)$; the map has slope $1-q<1$, so Banach's theorem gives convergence; at $q=0$ the fixed-point equation requires $\beta_\W=0$.
+\end{proof}
+
+\begin{corollary}[Moore's law of body count]\label{cor:moore}
+Under symmetric incentives and $q=0$, each sex adds a factor $\sqrt2$ per period, so the reported gap $\rho_t=\rho_0\,2^t$ doubles every period.
+\end{corollary}
+
+\begin{prediction}\label{pred:2034}
+Suppose $q$ falls to zero in 2026 and one period is two years. Then $\rho$ reaches $4$ in 2028, $16$ in 2032 and $64$ in 2036. In 2034 the median woman, of true count six, reports fewer than one partner, and the median man, of true count six, reports $36$. Both are describing the same set of edges.
+\end{prediction}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth, height=5.4cm,
+  xmin=2026, xmax=2036, ymode=log, ymin=0.5, ymax=80,
+  xtick={2026,2028,...,2036}, xticklabel style={/pgf/number format/1000 sep=},
+  ytick={1,2,4,8,16,32,64}, yticklabels={1,2,4,8,16,32,64},
+  ylabel={reported body count}, axis lines=left,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,at={(0.5,-0.2)},anchor=north},legend columns=3,legend cell align=left,
+  samples=60]
+  \addplot[very thick,blue!70!black,domain=2026:2036] {6*sqrt(2)^(1+(x-2026)/2)};
+  \addlegendentry{median man}
+  \addplot[very thick,red!70!black,domain=2026:2036] {6/sqrt(2)^(1+(x-2026)/2)};
+  \addlegendentry{median woman}
+  \addplot[dashed,gray,domain=2026:2036] {6};
+  \addlegendentry{true count of both}
+  \draw[dotted,thick] (axis cs:2034.34,0.5) -- (axis cs:2034.34,36);
+  \node[font=\scriptsize,anchor=west] at (axis cs:2034.45,36) {36};
+  \node[font=\scriptsize,anchor=west] at (axis cs:2034.45,0.82) {$<1$};
+\end{axis}
+\end{tikzpicture}
+\caption{Reported body count of a man and a woman with the same true count of six after verification collapses in 2026 (Prediction~\ref{pred:2034}). On a log scale the lies are straight lines; the gap between them doubles every two years.}
+\label{fig:moore}
+\end{figure}
+
+\section{Policy}
+
+The only instrument in the model is $q$, the probability that a report is checked against the truth. In practice $q$ is set by the group chat, mutual friends, and exes, an institution we call the \emph{Federal Reserve of Body Count}. Raising $q$ to one restores the rule of $\sqrt2$ but cannot go further: by Theorem~\ref{thm:eq}, any $\beta>0$ leaves a structural distortion. The only way to eliminate it is $\beta_\M=\beta_\W=0$, that is, for nobody to care, which we treat as exogenous and, empirically, as a zero-probability event.
+
+\begin{remark}[Lucas critique]
+Once this paper circulates, viewers will update their correction factors \cite{lucas1976} and the folk rule will become ``multiply by $\sqrt2$''. Respondents will then deflate by more. We regret nothing.
+\end{remark}
+
+\section{Conclusion}
+
+Body count is conserved; lies are not. The handshake lemma pins the true averages of men and women together, so the famous survey gap measures the combined distortion of both sexes and can be split between them in any way one likes. ``Multiply her number by three'' is consistent with the data only if men are modest, which no one has proposed. The defensible rule is $\sqrt2$ in both directions, and it holds only while somebody is checking.
+
+\paragraph{Data and code availability.} None, as is traditional.
+
+\begin{thebibliography}{99}\small
+\bibitem{alexander2003} M.~G. Alexander and T.~D. Fisher. Truth and consequences: Using the bogus pipeline to examine sex differences in self-reported sexuality. \emph{Journal of Sex Research}, 40(1):27--35, 2003.
+\bibitem{brown1999} N.~R. Brown and R.~C. Sinclair. Estimating number of lifetime sexual partners: Men and women do it differently. \emph{Journal of Sex Research}, 36(3):292--297, 1999.
+\bibitem{diestel} R.~Diestel. \emph{Graph Theory}. Graduate Texts in Mathematics 173, Springer.
+\bibitem{edgar2026} J.~Edgar. On the hyperinflation of self-reported height on dating platforms: A monetary policy approach to why $6'0''$ is the new $5'10''$. Working Paper No.\ $6'0''$, 2026.
+\bibitem{hitsch2010} G.~J. Hitsch, A.~Horta\c{c}su, and D.~Ariely. What makes you click? Mate preferences in online dating. \emph{Quantitative Marketing and Economics}, 8(4):393--427, 2010.
+\bibitem{kleven2016} H.~J. Kleven. Bunching. \emph{Annual Review of Economics}, 8:435--464, 2016.
+\bibitem{lucas1976} R.~E. Lucas. Econometric policy evaluation: A critique. \emph{Carnegie-Rochester Conference Series on Public Policy}, 1:19--46, 1976.
+\bibitem{mitchell2019} K.~R. Mitchell, C.~H. Mercer, P.~Prah, et al. Why do men report more opposite-sex sexual partners than women? Analysis of the gender discrepancy in a British national probability survey. \emph{Journal of Sex Research}, 56(1):1--8, 2019.
+\bibitem{morris1993} M.~Morris. Telling tails explain the discrepancy in sexual partner reports. \emph{Nature}, 365:437--440, 1993.
+\bibitem{saez2010} E.~Saez. Do taxpayers bunch at kink points? \emph{American Economic Journal: Economic Policy}, 2(3):180--212, 2010.
+\bibitem{wiederman1997} M.~W. Wiederman. The truth must be in here somewhere: Examining the gender discrepancy in self-reported lifetime number of sex partners. \emph{Journal of Sex Research}, 34(4):375--386, 1997.
+\end{thebibliography}
+
+\end{document}
